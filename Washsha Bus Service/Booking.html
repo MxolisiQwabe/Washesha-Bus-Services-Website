@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Page</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Washesha Bus Services</div>
+            <nav>
+                <a href="Index.html">Home</a>
+                <a href="#">Book Tickets</a>
+                <a href="Contacts.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="booking-form">
+        <h2 class="section-title">Book Your Ticket</h2>
+        <form id="ticketForm" onsubmit="bookTicket(event)">
+            <div class="form-group">
+                <label for="route">Select Route</label>
+                <select id="selectRoute" required>
+                    <option value="">Select Route</option>
+                    <option value="jhb-dbn">Johannesburg → Durban (R380)</option>
+                    <option value="jhb-cpt">Johannesburg → Cape Town (R475)</option>
+                    <option value="jhb-mp">Johannesburg → Mpumalanga (R310)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Travel Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="passengers">Number of Passengers</label>
+                <input type="number" id="passengers" min="1" max="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <h3>Payment Method</h3>
+            <div class="payment-methods">
+                <div class="payment-option">
+                    <img src="images/Visa.png">
+                    <input type="radio" id="visa" name="payment" value="visa">
+                </div>
+
+                <div class="payment-option">
+                    <img src="images/MasterCard.png">
+                    <input type="radio" id="mastercard" name="payment" value="mastercard">
+                </div>
+
+                <div class="payment-option">
+                    <img src="images/Voucher1.jpg">
+                    <input type="radio" id="voucher" name="payment" value="voucher">
+                </div>
+            </div>
+
+            <div class="form-group" id="voucherField" style="display: none;">
+                <input type="text" id="voucherCode" placeholder="Enter voucher code">
+            </div>
+
+            <button type="submit" class="btn">Proceed to Payment</button>
+        </form>
+    </section>
+    
+    <script src="JavaScript.js"></script>
+
+</body>
+</html>
